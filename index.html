@@ -227,7 +227,7 @@
                 padding: 14px;
                 border: var(--border-thick);
                 border-radius: 0px;
-                font-size: 1rem;
+                font-size: 16px; /* Prevents iOS Safari auto-zoom */
                 box-sizing: border-box;
                 font-family: var(--primary-font);
                 text-transform: none; 
@@ -611,6 +611,7 @@
                 margin-top: -3px;
                 max-height: 220px;
                 overflow-y: auto;
+                -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
                 position: absolute;
                 width: 100%;
                 z-index: 100;
@@ -618,6 +619,9 @@
             }
 
             .search-result-item {
+                width: 100%;
+                background: #ffffff;
+                border: none;
                 padding: 12px 14px;
                 cursor: pointer;
                 font-family: var(--primary-font);
@@ -626,6 +630,8 @@
                 display: flex;
                 flex-direction: column;
                 text-align: left;
+                color: var(--text-color);
+                -webkit-tap-highlight-color: var(--hinge-pink-accent);
             }
 
             .search-result-item:last-child {
@@ -690,7 +696,7 @@
             </div>
     
             <div id="tab-about" class="hidden">
-                <h1 class="form-header" id="about-title">The Story</h1>
+                <h1 class="form-header" id="about-title">The story</h1>
                 <div class="sub-header-line" id="about-title">Sarah and Alex's journey to finding each other.</div>
                 
                 <div class="chat-container">
@@ -1076,7 +1082,7 @@
                             <p style="margin: 0;"><strong><a href="https://www.hilton.com/en/hotels/ffdnjhx-hampton-suites-fairfield/" target="_blank">Hamption Inn & Suites</a></strong><br>118 US Highway 46 East<br>Fairfield, NJ</p>
                         </div>
                     </div>
-                    <p style="margin-bottom: 15px;">Other hotel options in the area.</p>
+                    <p style="margin-bottom: 15px;">Other hotel options in the area that we'd recommend, although they will not have any special code or room block.</p>
                     <div class="timeline">
                         <div class="address-row-wrapper">
                             <span class="pin-drop-icon"></span>
@@ -1096,7 +1102,7 @@
         
                 <div class="details-section">
                     <h3 class="section-title">What is the dress code?</h3>
-                    <p style="margin-bottom: 0;">We would love to see our favorite people dress up with us! The dress code is <a href="https://www.brides.com/cocktail-attire-wedding-4844364" target="_blank">Cocktail Attire.</a></p>
+                    <p style="margin-bottom: 0;">We would love to see our favorite people dress up with us! All events will take place indoors at The Grove, and expect quite the party. The dress code is <a href="https://www.brides.com/cocktail-attire-wedding-4844364" target="_blank">Cocktail Attire.</a></p>
                 </div>
                 
                 <div class="details-section">
@@ -1458,33 +1464,36 @@
             function searchAppleMusic() {
                 const query = document.getElementById('rsvp-song-search').value.trim();
                 const resultsContainer = document.getElementById('song-search-results');
-
+            
                 clearTimeout(appleMusicDebounceTimeout);
-    
+            
                 if (query.length < 2) {
                     resultsContainer.innerHTML = '';
                     resultsContainer.classList.add('hidden');
                     return;
                 }
-
-                appleMusicDebounceTimeout = setTimeout(async () => {
-                    try {
-                        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=5`;
-                        const response = await fetch(url);
-                        const data = await response.json();
             
+                appleMusicDebounceTimeout = setTimeout(() => {
+
+                    const oldScript = document.getElementById('itunes-jsonp-script');
+                    if (oldScript) oldScript.remove();
+            
+                    window.handleAppleMusicResults = function(data) {
                         resultsContainer.innerHTML = '';
             
                         if (data.results && data.results.length > 0) {
                             data.results.forEach(track => {
-                                const item = document.createElement('div');
+                                const item = document.createElement('button');
+                                item.type = 'button';
                                 item.className = 'search-result-item';
                                 item.innerHTML = `
                                     <div class="search-result-title">${track.trackName}</div>
                                     <div class="search-result-artist">${track.artistName} • ${track.collectionName || 'Single'}</div>
                                 `;
-                    
-                                item.onclick = () => selectSong(track.trackName, track.artistName, track.trackViewUrl);
+            
+                                item.addEventListener('click', () => {
+                                    selectSong(track.trackName, track.artistName, track.trackViewUrl);
+                                });
                                 resultsContainer.appendChild(item);
                             });
                             resultsContainer.classList.remove('hidden');
@@ -1492,9 +1501,12 @@
                             resultsContainer.innerHTML = '<div class="search-result-item" style="cursor:default;">No tracks found. Keep searching for your request...</div>';
                             resultsContainer.classList.remove('hidden');
                         }
-                    } catch (error) {
-                        console.error("Apple Music connection error:", error);
-                    }
+                    };
+            
+                    const script = document.createElement('script');
+                    script.id = 'itunes-jsonp-script';
+                    script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=5&callback=handleAppleMusicResults`;
+                    document.body.appendChild(script);
                 }, 300);
             }
 
