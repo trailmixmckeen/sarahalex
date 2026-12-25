@@ -1382,7 +1382,7 @@
                         document.getElementById('rsvp-locked-message').classList.remove('hidden');
                     } else {
                         document.getElementById('rsvp-title').innerText = "Let's chat about";
-                        document.getElementById('rsvp-subtitle').innerText = "If you are able to join us. Please RSVP is Oct 1" & <sup>st</sup> & ", 2027.";
+                        document.getElementById('rsvp-subtitle').innerHTML = "If you are able to join us. Please RSVP by Oct 1<sup>st</sup>, 2027.";
                         
                         setupRSVPForm(currentParty);
                         document.getElementById('rsvp-form').classList.remove('hidden');
