@@ -233,7 +233,7 @@
                 padding: 14px;
                 border: var(--border-thick);
                 border-radius: 0px;
-                font-size: 16px; /* Prevents iOS Safari auto-zoom */
+                font-size: 16px;
                 box-sizing: border-box;
                 font-family: var(--primary-font);
                 text-transform: none; 
@@ -617,7 +617,7 @@
                 margin-top: -3px;
                 max-height: 220px;
                 overflow-y: auto;
-                -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+                -webkit-overflow-scrolling: touch;
                 position: absolute;
                 width: 100%;
                 z-index: 100;
@@ -851,17 +851,36 @@
                     
                     <div class="chat-row left">
                         <div class="hinge-prompt-card">
-                            <div class="prompt-header-text">A random fact we love</div>
+                            <div class="prompt-header-text">Change our minds about</div>
                             
                             <div class="carousel-wrapper">
+                                <button type="button" class="carousel-arrow prev">&#10094;</button>
+                                <button type="button" class="carousel-arrow next">&#10095;</button>
+                                
                                 <div class="carousel-slides">
                                     <div class="carousel-slide">
-                                        <img src="wedding/images/20250323.jpg" alt="Kyle and Matt" class="prompt-main-image">
+                                        <img src="wedding/images/20240817.png" alt="Dog-1" class="prompt-main-image">
                                     </div>
+                                    <div class="carousel-slide">
+                                        <img src="wedding/images/20240122.png" alt="Dog-2" class="prompt-main-image">
+                                    </div>
+                                    <div class="carousel-slide">
+                                        <img src="wedding/images/20250319.png" alt="Cat-1" class="prompt-main-image">
+                                    </div>
+                                    <div class="carousel-slide">
+                                        <img src="wedding/images/20250412.png" alt="Cat-2" class="prompt-main-image">
+                                    </div>
+                                </div>
+                                
+                                <div class="carousel-indicators">
+                                    <button type="button" class="indicator-dot active-dot"></button>
+                                    <button type="button" class="indicator-dot"></button>
+                                    <button type="button" class="indicator-dot"></button>
+                                    <button type="button" class="indicator-dot"></button>
                                 </div>
                             </div>
                             
-                            <div class="prompt-pink-like-tag">Sarah and Alex's only mutual friend prior to dating was Kyle Lefkowitz (now Rosenberg, with her husband Matt), The four are seen here celebrating the wedding of Jamie and Josh DiJohn.</div>
+                            <div class="prompt-pink-like-tag">Sarah loves dogs... Alex loves cats. Sarah isn't fond of cats... and Alex isn't a fan of dogs. Together they have overcome their differences, expanding their love of animals.</div>
                         </div>
                     </div>
 
