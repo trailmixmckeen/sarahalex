@@ -1055,7 +1055,6 @@
                                 </div>
                             </div>
                         </div>
-                <div id="conditional-kids-section" class="hidden"></div>
             </div>
 
             <div id="tab-rsvp" class="hidden">
@@ -1268,14 +1267,6 @@
                             <div style="height: 10px;"></div>
                         </div>
                     `
-                },
-                kids: {
-                    htmlContent: `
-                        <div class="details-section">
-                            <h3 class="section-title">Kids & Childcare Info</h3>
-                            <p style="margin-bottom: 0;">This section only shows to guests with children.</p>
-                        </div>
-                    `
                 }
             };
 
@@ -1303,12 +1294,10 @@
                             const rawRehearsal = columns[4] ? columns[4].replace(/^"|"$/g, '').trim().toLowerCase() : '';
                             const rawPhotos = columns[5] ? columns[5].replace(/^"|"$/g, '').trim().toLowerCase() : '';
                             const rawKetubah = columns[6] ? columns[6].replace(/^"|"$/g, '').trim().toLowerCase() : '';
-                            const rawKid = columns[7] ? columns[7].replace(/^"|"$/g, '').trim().toLowerCase() : '';
 
                             const atRehearsal = (rawRehearsal === 'true' || rawRehearsal === '1' || rawRehearsal === 'x');
                             const atPhotos = (rawPhotos === 'true' || rawPhotos === '1' || rawPhotos === 'x');
                             const atKetubah = (rawKetubah === 'true' || rawKetubah === '1' || rawKetubah === 'x');
-                            const hasKid = (rawKid === 'true' || rawKid === '1' || rawKid === 'x');
         
                             if (cleanName) {
                                 parsedDatabase.push({
@@ -1318,8 +1307,7 @@
                                     hasRSVPd: cleanStatus.length > 0,
                                     atRehearsal: atRehearsal,
                                     atPhotos: atPhotos,
-                                    atKetubah: atKetubah,
-                                    hasKid: hasKid
+                                    atKetubah: atKetubah
                                 });
                             }
                         }
@@ -1353,7 +1341,6 @@
                     const groupAtPhotos = currentParty.some(g => g.atPhotos);
                     const groupAtKetubah = currentParty.some(g => g.atKetubah);
                     const groupAtNoPhotosKetubah = currentParty.some(g => !g.atPhotos && !g.atKetubah);
-                    const groupHasKid = currentParty.some(g => g.hasKid);
 
                     const rehearsalContainer = document.getElementById('conditional-rehearsal-section');
                     if (groupAtRehearsal) {
@@ -1396,15 +1383,6 @@
                     } else {
                         noPhotosKetubahContainer.innerHTML = '';
                         noPhotosKetubahContainer.classList.add('hidden');
-                    }
-
-                    const kidsContainer = document.getElementById('conditional-kids-section');
-                    if (groupHasKid) {
-                        kidsContainer.innerHTML = CONDITIONAL_SECTIONS_CONFIG.kids.htmlContent;
-                        kidsContainer.classList.remove('hidden');
-                    } else {
-                        kidsContainer.innerHTML = '';
-                        kidsContainer.classList.add('hidden');
                     }
 
                     document.getElementById('step-find').classList.add('hidden');
@@ -1493,7 +1471,6 @@
                 document.getElementById('conditional-photos-section').innerHTML = '';
                 document.getElementById('conditional-ketubah-section').innerHTML = '';
                 document.getElementById('conditional-nophotosketubah-section').innerHTML = '';
-                document.getElementById('conditional-kids-section').innerHTML = '';
 
                 document.getElementById('rsvp-song-search').value = '';
                 document.getElementById('selected-song-title').value = '';
